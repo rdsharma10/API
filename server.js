@@ -14,12 +14,15 @@ let products = [
   { id: 3, name: 'Tablet', price: 300 }
 ];
 
+
+console.log('products'+products);
 app.get('/products', (req, res) => {
   res.json(products);
 });
+console.log('Adding notes');
 
 app.get('/products/:id', (req, res) => {
-  const product = products.find(p => p.id === Number(req.params.id));
+  const product = products.find(x => x.id === Number(req.params.id));
   if (!product) return res.status(404).json({ error: 'Product not found' });
   res.json(product);
 });
